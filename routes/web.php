@@ -1,0 +1,72 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProdutoController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+// 1. Lógica no topo: Criando uma rota que retorna apenas um texto na URL /texto
+Route::get('/texto', function () {
+    return 'Minha primeira rota do Laravel 13!';
+});
+
+// 2. Criando uma rota que retorna uma interface visual na URL /minha-view
+Route::get('/minha-view', function () {
+    return view('primeira'); // 3. O laravel buscará o arquivo primeira.blade.php
+});
+
+// 1. Lógica no topo: Agrupando todas as rotas que começam com a URL /painel
+Route::prefix('painel')->group(function () {
+    // 2. Esta rota acessa /painel/dashboard e recebe o apelido 'painel.home'
+    Route::get('/dashboard', function () {
+        return view('painel');
+    })->name('painel.home');
+
+    // 3. Esta rota acessa /painel/configuracoes e recebe o apelido 'painel.config'
+    Route::get('/configuracoes', function () {
+        return 'Página de Configurações Carregada!';
+    })->name('painel.config');
+});
+
+
+/// logica de definição de url que recebe parametros:
+Route::get("/produto/{id}", function ($id) {
+    ///retrnando o valor da variavel pra a view
+    return view('produto', ["idProduto" => $id]);
+});
+
+
+// 1. Lógica no topo: Criando uma rota com parâmetro opcional na URL /saudacao
+Route::get('/saudacao/{nome?}', function ($nome = 'visitante') {
+    // 2. Se nenhum nome for passado na URL, usa 'visitante' como valor padrão
+    return view('saudacao', [
+        'nomeUsuario' => $nome // 3. Envia a variável para a view saudacao.blade.php
+    ]);
+});
+
+// 1. Lógica no topo: Criando a rota do menu principal com o apelido 'home'
+Route::get('/menu-principal', function () {
+    return view('navegacao'); // 2. Retorna a view navegacao.blade.php com os links de navegação
+})->name('home');
+
+// 1. Lógica no topo: Criando uma rota com URL aninhada em múltiplos segmentos
+Route::get("empresa/nossa-historia/sobre-nos", function () {
+    return 'voce esta na pasta do sobre nos'; // 2. Retorna apenas um texto simples
+})->name('sobre'); // 3. Recebe o apelido 'sobre' para ser referenciada em outros lugares
+
+// 1. Lógica no topo: Criando a rota de contato com o apelido 'contato'
+Route::get('/fale-conosco', function () {
+    return 'voce esta na pasta do fale conosco'; // 2. Retorna apenas um texto simples
+})->name('contato');
+
+// 1. Lógica no topo: Criando a rota do perfil atual com o apelido 'perfil.atual'
+Route::get('/perfil-novo', function () {
+    return view('perfil'); // 2. Retorna a view perfil.blade.php
+})->name('perfil.atual');
+
+// 1. Lógica no topo: Criando um redirecionamento da URL antiga para a nova
+Route::get('perfil-antigo', function () {
+    return redirect()->route('perfil.atual'); // 2. Redireciona para a rota com apelido 'perfil.atual'
+});
