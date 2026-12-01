@@ -85,3 +85,6 @@ Route::prefix('admin')->group(function () {
     })->name('admin.relatorios');
 });
 
+// 1. Lógica no topo: Registrando todas as rotas CRUD do recurso 'produtos' via controller
+Route::resource('/produtos', ProdutoController::class);
+
