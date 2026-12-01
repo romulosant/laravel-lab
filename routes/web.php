@@ -70,3 +70,18 @@ Route::get('/perfil-novo', function () {
 Route::get('perfil-antigo', function () {
     return redirect()->route('perfil.atual'); // 2. Redireciona para a rota com apelido 'perfil.atual'
 });
+
+
+// 1. Lógica no topo: Agrupando todas as rotas que começam com a URL /admin
+Route::prefix('admin')->group(function () {
+    // 2. Esta rota acessa /admin/dashboard e recebe o apelido 'admin.home'
+    Route::get('/dashboard', function () {
+        return view('admin'); // 3. Retorna a view admin.blade.php
+    })->name('admin.home');
+
+    // 4. Esta rota acessa /admin/relatorios e recebe o apelido 'admin.relatorios'
+    Route::get('/relatorios', function () {
+        return 'bem vindos de volta ao painel de relatórios'; // 5. Retorna apenas um texto simples
+    })->name('admin.relatorios');
+});
+
