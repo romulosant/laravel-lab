@@ -1,7 +1,11 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\ContatoController;
+use App\Http\Controllers\PedidoController;
+use App\Http\Controllers\RespostaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -88,3 +92,24 @@ Route::prefix('admin')->group(function () {
 // 1. Lógica no topo: Registrando todas as rotas CRUD do recurso 'produtos' via controller
 Route::resource('/produtos', ProdutoController::class);
 
+// 1. Lógica no topo: Rota de fallback que captura qualquer URL não registrada
+Route::fallback(function () {
+    return view('404'); // 2. Retorna a view 404.blade.php como página de erro personalizada
+});
+
+// 1. Lógica no topo: Criando a rota /inicio que delega a lógica para o HomeController
+Route::get('/inicio', [HomeController::class, 'index'])->name('home.index'); // 2. O método index() do controller será executado
+
+
+
+// 1. Lógica no topo: Criando a rota /fale-conosco que delega a lógica para o ContatoController
+Route::get('/fale-conosco', [ContatoController::class, 'exibirFormulario'])->name('contato.formulario'); // 2. O método exibirFormulario() do controller será executado
+
+// 1. Lógica no topo: Criando a rota /pedidos que delega a lógica para o PedidoController
+Route::get('/pedidos', [PedidoController::class, 'pedido'])->name('pedidos.index'); // 2. O método pedido() do controller será executado, recebendo dados via query string
+
+
+// 1. Lógica no topo: Criando a rota /resposta que delega a lógica para o RespostaController
+Route::get('/resposta', [RespostaController::class, 'mostraTela'])->name('resposta.home'); // 2. O método mostraTela() do controller será executado
+Route::get('/resposta/api', [RespostaController::class, 'respostaApi'])->name('respostas.api'); // 3. O método respostaApi() do controller será executado, retornando uma resposta JSON
+Route::get('/resposta/redirecionar', [RespostaController::class, 'redirecionar'])->name('respostas.redirecionar'); // 4. O método redirecionar() do controller será executado, redirecionando para a rota 'resposta
