@@ -6,9 +6,12 @@ use App\Http\Controllers\ProdutoController;
 use App\Http\Controllers\ContatoController;
 use App\Http\Controllers\PedidoController;
 use App\Http\Controllers\RespostaController;
+use App\Http\Controllers\RelatorioController;
+use App\Http\Controllers\FreteController;
 
+// 1. Lógica no topo: Criando a rota raiz do sistema na URL /
 Route::get('/', function () {
-    return view('welcome');
+    return view('welcome'); // 2. Retorna a view welcome.blade.php como página inicial padrão do Laravel
 });
 
 // 1. Lógica no topo: Criando uma rota que retorna apenas um texto na URL /texto
@@ -113,3 +116,11 @@ Route::get('/pedidos', [PedidoController::class, 'pedido'])->name('pedidos.index
 Route::get('/resposta', [RespostaController::class, 'mostraTela'])->name('resposta.home'); // 2. O método mostraTela() do controller será executado
 Route::get('/resposta/api', [RespostaController::class, 'respostaApi'])->name('respostas.api'); // 3. O método respostaApi() do controller será executado, retornando uma resposta JSON
 Route::get('/resposta/redirecionar', [RespostaController::class, 'redirecionar'])->name('respostas.redirecionar'); // 4. O método redirecionar() do controller será executado, redirecionando para a rota 'resposta
+
+
+// 1. Lógica no topo: Criando a rota /gerar-relatorio que usa um controller invocável (single action)
+Route::get('/gerar-relatorio', RelatorioController::class)->name('relatorio'); // 2. Como o controller possui o método __invoke(), ele é chamado automaticamente sem precisar especificar o método
+
+
+// 1. Lógica no topo: Criando a rota /frete que delega a lógica para o FreteController
+Route::get('/frete', [FreteController::class, 'valor'])->name('frete.valor'); // 2. O método valor() do controller será executado, usando injeção de dependência do FreteService
